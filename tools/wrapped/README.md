@@ -94,18 +94,18 @@ Feedback from 2026:
 - No redundant numbers, such as a count beside "+ 7 more".
 - Leave generous space between the big numbers on the summary.
 
-## Idea for later: drop the build step
+## Suggested for 2027: no build, no download button
 
-Considered in January 2027 and not done, because this was a one-off. The idea is for the page to read the sheet and calculate everything in the browser, like the tour page does. That would fit the site's "no build step" approach, and sheet edits would show up without a rebuild.
+Discussed with Marcus in January 2027. Leave 2026 as it is; it is finished and works. Confirm with Marcus before starting.
 
-- **KPIs:** easy. Move the math from `build.mjs` into the page. `sheet.js` can't be used as is: it drops past shows and assumes the current year.
-- **Map:** easy. Save the US outline once as a static file and place the dots in the browser.
-- **Downloads:** the hard part. The browser would have to turn each story into a PNG with fonts and photos included. iPhone Safari is the risk, since it can leave those out.
+The page reads the sheet and calculates everything in the browser, like the tour page does. That fits the site's "no build step" approach, and sheet edits show up without a rebuild. Dropping the download button is what makes this easy: having the browser turn stories into PNGs is the only hard part, and iPhone Safari can leave out fonts or photos when it does.
+
+- **KPIs:** move the math from `build.mjs` into the page. `sheet.js` can't be used as is: it drops past shows and assumes the current year.
+- **Map:** save the US outline once as a static file and place the dots in the browser.
 - **Link preview:** `og.jpg` stays a fixed image. Take the numbers out of the page description, because they can't update.
+- **Private shows:** the same rule applies. Show date and city only.
+- **Loading and errors:** show something sensible while the sheet loads, and if it can't be reached.
+- **Layouts:** make them flexible. In 2026, new shows broke several of them (number words, the acts title, the tee), and a live page has nobody checking first.
+- **Lock the year:** use the live sheet during the year, then switch to a saved copy of the data once the year is final. Otherwise, cleaning up the sheet later changes an old page.
 
-Suggested order:
-
-1. Make one story's download work in the browser, and try it on a real iPhone before anything else.
-2. If it works, convert the rest and delete the build. If it doesn't, calculate the KPIs live and drop the download buttons.
-3. Make the layouts flexible. In 2026, new shows broke several of them (number words, the acts title, the tee), and a live page has nobody checking first.
-4. Use the live sheet during the year, then switch to a saved copy of the data once the year is final. Otherwise, cleaning up the sheet later changes an old page.
+**Marcus still needs images to post.** Keep the `#still` mode, which hides everything except the story. Once the year is final, open the page with `#still` in a 1080x1920 browser window, call `show(0)`, `show(1)` and so on, and screenshot each one. `build.mjs` has working code for this. Send Marcus the PNGs; they don't need to be on the site.
