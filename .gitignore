@@ -2,3 +2,6 @@
 /uncommitted
 /.venv
 /.playwright-mcp
+/tmp
+/tools/*/node_modules
+/tools/wrapped/stats.json

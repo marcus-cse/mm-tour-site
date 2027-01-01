@@ -1,0 +1,44 @@
+@font-face{font-family:"Anton";font-weight:400;font-display:block;src:url(Anton.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500 700;font-display:block;src:url(Inter.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:block;src:url(JetBrainsMono.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#0A0A0A;color:#F4F2EE;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{height:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:12px 0}
+#bars{display:flex;gap:5px;padding:0 8px}
+#bars i{flex:1;height:3px;border-radius:2px;background:#F4F2EE;opacity:.28;transition:opacity .2s}
+#bars i.on{opacity:1}
+#frame{position:relative;overflow:hidden;border-radius:10px;touch-action:manipulation}
+#stage{width:1080px;height:1920px;transform-origin:0 0}
+#prev,#next{position:absolute;top:0;bottom:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#prev{left:0;width:33%}#next{right:0;width:67%}
+#foot{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+#home{font:400 24px Anton,sans-serif;color:inherit;text-decoration:none;line-height:46px;padding-right:14px}
+#count{margin-right:auto;font-size:15px;font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+#save{font:600 16px Inter,sans-serif;min-height:46px;padding:0 24px;border:0;border-radius:99px;background:#F4F2EE;color:#0A0A0A;cursor:pointer}
+#save:hover{background:#C8A96E}
+:focus-visible{outline:3px solid #C8A96E;outline-offset:3px}
+#prev:focus-visible,#next:focus-visible{outline-offset:-6px}
+
+/* ---- a story: 1080 x 1920, everything placed in story pixels */
+.story{position:relative;width:1080px;height:1920px;overflow:hidden}
+.story>svg{position:absolute;inset:0;display:block}
+.story p{position:absolute;left:72px;width:936px;font-weight:600;font-size:50px;line-height:1.24;letter-spacing:-.015em;text-wrap:pretty}
+.story p.s{font-size:32px;font-weight:500;line-height:1.35;letter-spacing:0}
+.story .sig{position:absolute;left:72px;right:72px;top:1716px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:34px}
+.story .sig b{font:400 52px Anton,sans-serif}
+
+/* ---- entrances */
+@keyframes rise{from{transform:translateY(120px);opacity:0}}
+@keyframes grow{from{transform:scale(.2);opacity:0}}
+@keyframes wide{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+@keyframes sway{to{transform:translateX(34px)}}
+.rise,.grow,.wide,.fade{animation:.7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0)*1ms)}
+.rise{animation-name:rise}.grow{animation-name:grow;transform-box:fill-box;transform-origin:center}
+.wide{animation-name:wide;transform-box:fill-box;transform-origin:left}.fade{animation-name:fade}
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.still *{animation:none!important}
+.still main{padding:0;gap:0}.still #bars,.still #foot{display:none}.still #frame{border-radius:0}
+@media(prefers-reduced-motion:reduce){.story *{animation:none!important}}
