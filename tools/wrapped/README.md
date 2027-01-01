@@ -93,3 +93,19 @@ Feedback from 2026:
 - A weekend story (share of shows on Friday and Saturday) was cut. Do not bring it back without asking.
 - No redundant numbers, such as a count beside "+ 7 more".
 - Leave generous space between the big numbers on the summary.
+
+## Idea for later: drop the build step
+
+Considered in January 2027 and not done, because this was a one-off. The idea is for the page to read the sheet and calculate everything in the browser, like the tour page does. That would fit the site's "no build step" approach, and sheet edits would show up without a rebuild.
+
+- **KPIs:** easy. Move the math from `build.mjs` into the page. `sheet.js` can't be used as is: it drops past shows and assumes the current year.
+- **Map:** easy. Save the US outline once as a static file and place the dots in the browser.
+- **Downloads:** the hard part. The browser would have to turn each story into a PNG with fonts and photos included. iPhone Safari is the risk, since it can leave those out.
+- **Link preview:** `og.jpg` stays a fixed image. Take the numbers out of the page description, because they can't update.
+
+Suggested order:
+
+1. Make one story's download work in the browser, and try it on a real iPhone before anything else.
+2. If it works, convert the rest and delete the build. If it doesn't, calculate the KPIs live and drop the download buttons.
+3. Make the layouts flexible. In 2026, new shows broke several of them (number words, the acts title, the tee), and a live page has nobody checking first.
+4. Use the live sheet during the year, then switch to a saved copy of the data once the year is final. Otherwise, cleaning up the sheet later changes an old page.
