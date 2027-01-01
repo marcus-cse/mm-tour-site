@@ -60,6 +60,13 @@ Single-screen contact page. Email and Instagram. No form — just direct contact
 
 ---
 
+## Tools
+
+### Wrapped
+Turns a year of shows from the Google Sheet into Spotify-Wrapped-style Instagram stories. It's the one part of the repo with a build step, and it runs by hand once a year. How it works, and how to make the next one: [tools/wrapped](tools/wrapped/README.md).
+
+---
+
 ## Data Format
 
 Tour dates live in [this Google Sheet](https://docs.google.com/spreadsheets/d/1emqiAiZPufCuJ0n9bkewzMdNzRAea9sJopSlLKkdqcs) with these columns:

@@ -4,7 +4,7 @@ Spotify-Wrapped-style Instagram stories that sum up Marcus Maldonado's year of s
 
 The output is a page on the site, `docs/wrapped/<year>/`, served at `marcus.band/wrapped/<year>/`. Visitors tap or use arrow keys to move through the stories, and can download each one as a 1080x1920 PNG. `marcus.band/wrapped/` redirects to the latest year.
 
-**The page is unlisted on purpose.** It has `noindex, nofollow`, and nothing links to it: not the nav, other pages, the sitemap or the main README. Keep it that way unless Marcus says otherwise.
+**The page is unlisted on purpose.** It has `noindex, nofollow`, and nothing on the site links to it: not the nav, other pages or the sitemap. The main README links to this file, not to the page. Keep it that way unless Marcus says otherwise.
 
 ## Run it
 
